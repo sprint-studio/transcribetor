@@ -394,10 +394,16 @@
               <!-- Result View Tabs -->
               <div class="flex border-b border-purple-300 mb-4">
                 <button
-                  id="simpleViewTab"
+                  id="summaryViewTab"
                   class="px-4 py-2 font-medium text-purple-600 border-b-2 border-purple-600 focus:outline-none"
                 >
-                  📋 Simple View
+                  📝 Summary
+                </button>
+                <button
+                  id="simpleViewTab"
+                  class="px-4 py-2 font-medium text-gray-600 border-b-2 border-transparent hover:text-purple-600 focus:outline-none"
+                >
+                  📋 Detailed View
                 </button>
                 <button
                   id="jsonViewTab"
@@ -407,10 +413,18 @@
                 </button>
               </div>
 
+              <!-- Summary View Content -->
+              <div
+                id="summaryViewContent"
+                class="bg-white p-4 rounded border border-purple-300 max-h-96 overflow-y-auto"
+              >
+                <!-- Will be populated dynamically -->
+              </div>
+
               <!-- Simple View Content -->
               <div
                 id="simpleViewContent"
-                class="bg-white p-4 rounded border border-purple-300 max-h-96 overflow-y-auto"
+                class="hidden bg-white p-4 rounded border border-purple-300 max-h-96 overflow-y-auto"
               >
                 <!-- Will be populated dynamically -->
               </div>
@@ -510,8 +524,10 @@
       const annotateBtn = document.getElementById('annotateBtn')
       const annotationProcessing = document.getElementById('annotationProcessing')
       const annotationResult = document.getElementById('annotationResult')
+      const summaryViewTab = document.getElementById('summaryViewTab')
       const simpleViewTab = document.getElementById('simpleViewTab')
       const jsonViewTab = document.getElementById('jsonViewTab')
+      const summaryViewContent = document.getElementById('summaryViewContent')
       const simpleViewContent = document.getElementById('simpleViewContent')
       const jsonViewContent = document.getElementById('jsonViewContent')
       const downloadAnnotationBtn = document.getElementById('downloadAnnotationBtn')
@@ -531,25 +547,140 @@
 
       // Annotation Result View Switching
       function switchAnnotationView(activeView) {
-        if (activeView === 'simple') {
+        // Reset all tabs
+        summaryViewTab.classList.remove('text-purple-600', 'border-purple-600')
+        summaryViewTab.classList.add('text-gray-600', 'border-transparent')
+        simpleViewTab.classList.remove('text-purple-600', 'border-purple-600')
+        simpleViewTab.classList.add('text-gray-600', 'border-transparent')
+        jsonViewTab.classList.remove('text-purple-600', 'border-purple-600')
+        jsonViewTab.classList.add('text-gray-600', 'border-transparent')
+
+        // Hide all content
+        summaryViewContent.classList.add('hidden')
+        simpleViewContent.classList.add('hidden')
+        jsonViewContent.classList.add('hidden')
+
+        // Show active view
+        if (activeView === 'summary') {
+          summaryViewTab.classList.add('text-purple-600', 'border-purple-600')
+          summaryViewTab.classList.remove('text-gray-600', 'border-transparent')
+          summaryViewContent.classList.remove('hidden')
+        } else if (activeView === 'simple') {
           simpleViewTab.classList.add('text-purple-600', 'border-purple-600')
           simpleViewTab.classList.remove('text-gray-600', 'border-transparent')
-          jsonViewTab.classList.remove('text-purple-600', 'border-purple-600')
-          jsonViewTab.classList.add('text-gray-600', 'border-transparent')
           simpleViewContent.classList.remove('hidden')
-          jsonViewContent.classList.add('hidden')
         } else {
           jsonViewTab.classList.add('text-purple-600', 'border-purple-600')
           jsonViewTab.classList.remove('text-gray-600', 'border-transparent')
-          simpleViewTab.classList.remove('text-purple-600', 'border-purple-600')
-          simpleViewTab.classList.add('text-gray-600', 'border-transparent')
           jsonViewContent.classList.remove('hidden')
-          simpleViewContent.classList.add('hidden')
         }
       }
 
+      summaryViewTab.addEventListener('click', () => switchAnnotationView('summary'))
       simpleViewTab.addEventListener('click', () => switchAnnotationView('simple'))
       jsonViewTab.addEventListener('click', () => switchAnnotationView('json'))
+
+      // Render Summary View
+      function renderSummaryView(data) {
+        console.log('[SummaryView] Rendering data:', data)
+
+        if (!data) {
+          return '<p class="text-gray-500">No data available</p>'
+        }
+
+        // Handle case where data might be wrapped in another object
+        const actualData = data.result || data
+
+        let html = '<div class="space-y-6">'
+
+        // FOR DOCTOR Section
+        if (actualData.doctorNotes) {
+          html += '<div class="bg-blue-50 border-2 border-blue-300 rounded-lg p-5">'
+          html += '<h3 class="text-xl font-bold text-blue-900 mb-4">👨‍⚕️ For Doctor</h3>'
+
+          // Title: Diagnosis
+          if (actualData.doctorNotes.diagnosis) {
+            html += '<div class="mb-4">'
+            html += '<h4 class="text-lg font-semibold text-blue-900 mb-2">Diagnosis / Suspected Condition:</h4>'
+            html += `<p class="text-blue-900 text-xl font-bold">${actualData.doctorNotes.diagnosis}</p>`
+            html += '</div>'
+          }
+
+          // Description: Symptoms, Therapy, Follow-up
+          html += '<div class="space-y-3">'
+
+          // Symptoms
+          if (actualData.doctorNotes.symptoms && actualData.doctorNotes.symptoms.length > 0) {
+            html += '<div>'
+            html += '<p class="font-semibold text-blue-900 mb-1">Symptoms:</p>'
+            html += `<p class="text-blue-800">${actualData.doctorNotes.symptoms.join(', ')}</p>`
+            html += '</div>'
+          }
+
+          // Therapy
+          if (actualData.doctorNotes.therapy && actualData.doctorNotes.therapy.length > 0) {
+            html += '<div>'
+            html += '<p class="font-semibold text-blue-900 mb-1">Therapy:</p>'
+            html += `<p class="text-blue-800">${actualData.doctorNotes.therapy.join('; ')}</p>`
+            html += '</div>'
+          }
+
+          // Follow-up
+          if (actualData.doctorNotes.followUp) {
+            html += '<div>'
+            html += '<p class="font-semibold text-blue-900 mb-1">Follow-up:</p>'
+            html += `<p class="text-blue-800">${actualData.doctorNotes.followUp}</p>`
+            html += '</div>'
+          }
+
+          html += '</div></div>'
+        }
+
+        // FOR PATIENT Section
+        if (actualData.patientNotes) {
+          html += '<div class="bg-green-50 border-2 border-green-300 rounded-lg p-5">'
+          html += '<h3 class="text-xl font-bold text-green-900 mb-4">👤 For Patient</h3>'
+
+          // Title: Condition Explanation
+          if (actualData.patientNotes.conditionExplanation) {
+            html += '<div class="mb-4">'
+            html += '<h4 class="text-lg font-semibold text-green-900 mb-2">What you have:</h4>'
+            html += `<p class="text-green-900 text-lg">${actualData.patientNotes.conditionExplanation}</p>`
+            html += '</div>'
+          }
+
+          // Description: Only recommendations and therapy
+          html += '<div class="space-y-3">'
+
+          // Therapy Instructions
+          if (actualData.patientNotes.therapyInstructions && actualData.patientNotes.therapyInstructions.length > 0) {
+            html += '<div>'
+            html += '<p class="font-semibold text-green-900 mb-2">💊 What to do:</p>'
+            html += '<ul class="space-y-1 ml-4">'
+            actualData.patientNotes.therapyInstructions.forEach(instruction => {
+              html += `<li class="text-green-800">• ${instruction}</li>`
+            })
+            html += '</ul></div>'
+          }
+
+          // Recommendations
+          if (actualData.patientNotes.recommendations && actualData.patientNotes.recommendations.length > 0) {
+            html += '<div>'
+            html += '<p class="font-semibold text-green-900 mb-2">✅ Recommendations:</p>'
+            html += '<ul class="space-y-1 ml-4">'
+            actualData.patientNotes.recommendations.forEach(rec => {
+              html += `<li class="text-green-800">• ${rec}</li>`
+            })
+            html += '</ul></div>'
+          }
+
+          html += '</div></div>'
+        }
+
+        html += '</div>'
+
+        return html
+      }
 
       // Render Simple View
       function renderSimpleView(data) {
@@ -1098,15 +1229,16 @@
           console.log('[Annotate] Received data from /annotate:', data)
           annotationData = data.result
 
-          // Populate both views
-          console.log('[Annotate] Calling renderSimpleView with:', data.result)
+          // Populate all three views
+          console.log('[Annotate] Populating all views with:', data.result)
+          summaryViewContent.innerHTML = renderSummaryView(data.result)
           simpleViewContent.innerHTML = renderSimpleView(data.result)
           jsonViewContent.textContent = JSON.stringify(data.result, null, 2)
 
-          // Show result and ensure simple view is active by default
+          // Show result and ensure summary view is active by default
           annotationProcessing.classList.add('hidden')
           annotationResult.classList.remove('hidden')
-          switchAnnotationView('simple')
+          switchAnnotationView('summary')
           annotateBtn.disabled = false
         } catch (error) {
           annotateBtn.disabled = false
@@ -1295,15 +1427,16 @@
           console.log('[ProcessExisting] Received data from /annotate:', data)
           annotationData = data.result
 
-          // Populate both views
-          console.log('[ProcessExisting] Calling renderSimpleView with:', data.result)
+          // Populate all three views
+          console.log('[ProcessExisting] Populating all views with:', data.result)
+          summaryViewContent.innerHTML = renderSummaryView(data.result)
           simpleViewContent.innerHTML = renderSimpleView(data.result)
           jsonViewContent.textContent = JSON.stringify(data.result, null, 2)
 
-          // Show result and ensure simple view is active by default
+          // Show result and ensure summary view is active by default
           annotationProcessing.classList.add('hidden')
           annotationResult.classList.remove('hidden')
-          switchAnnotationView('simple')
+          switchAnnotationView('summary')
           annotateBtn.disabled = false
 
           // Scroll to annotation result
