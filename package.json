@@ -1,0 +1,23 @@
+{
+  "name": "medical-interview-notetaker",
+  "version": "1.0.0",
+  "description": "Microservizio per la trascrizione di visite mediche tra MMG e pazienti",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun run --watch index.ts",
+    "start": "bun run --inspect index.ts",
+    "build": "bun build index.ts --outdir ./dist --target bun",
+    "clean": "rm -rf ./storage ./dist"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@elevenlabs/elevenlabs-js": "^2.19.0"
+  }
+}

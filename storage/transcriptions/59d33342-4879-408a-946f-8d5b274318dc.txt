@@ -1,0 +1,71 @@
+================================================================================
+RAW TRANSCRIPTION METADATA
+================================================================================
+Job ID: 59d33342-4879-408a-946f-8d5b274318dc
+Timestamp: 2025-10-21T15:16:40.162Z
+================================================================================
+speaker_0: Buongiorno, si accomodi pure. Come si sente oggi?
+
+speaker_1: Eh, maluccio, dottò. È da un paio di giorni che proprio non mi reggo in piedi.
+
+speaker_0: Capisco. Mi racconti un po' meglio. Da quanto tempo ha iniziato a stare male?
+
+speaker_1: Direi da sabato sera, più o meno. Prima avevo solo un po' di mal di gola. Poi domenica mi è venuta la febbre. Lunedì ero completamente a pezzi.
+
+speaker_0: Ha misurato la temperatura?
+
+speaker_1: Sì, 38,5. Poi è salita fino a 39 ieri notte. Stamattina era a 38.2, ma ho preso una tachipirina.
+
+speaker_0: Oltre alla febbre, ha altri sintomi?
+
+speaker_1: Eh sì, mi sento distrutto. Mal di testa, dolori alle ossa, tosse secca e la gola mi brucia.
+
+speaker_0: Ha notato placche o gonfiore alle tonsille?
+
+speaker_1: Non saprei dire, vedo solo tutto rosso.
+
+speaker_0: Bene, poi le do un'occhiata. Ha avuto nausea o diarrea?
+
+speaker_1: No, solo un po' di stomaco chiuso.
+
+speaker_0: Sta bevendo abbastanza?
+
+speaker_1: Cerco di sì, ma ogni volta che bevo mi si chiude la gola.
+
+speaker_0: Ottimo, dorme bene la notte?
+
+speaker_1: Male, mi sveglio in continuazione con i brividi.
+
+speaker_0: Capisco. Ha preso altri farmaci oltre alla tachipirina?
+
+speaker_1: Ieri un Ochi, ma poi mi sono fermato.
+
+speaker_0: Bene, è allergico a qualche medicinale?
+
+speaker_1: No, mai avuto problemi.
+
+speaker_0: Perfetto. In famiglia o al lavoro qualcuno con sintomi simili?
+
+speaker_1: Eh sì, metà ufficio era a casa la settimana scorsa.
+
+speaker_0: Probabilmente è influenza stagionale. Ha fatto il vaccino?
+
+speaker_1: No, me ne dimentico sempre.
+
+speaker_0: Succede. Ora le do un'occhiata alla gola. Dica: Aaaa. Vedo solo infiammazione, niente placche. Ascolto i polmoni. Bene, respiri. Perfetto. Polmoni puliti.
+
+speaker_1: Meno male. Niente antibiotici, allora.
+
+speaker_0: Esatto. Continui con tachipirina, riposo e molti liquidi.
+
+speaker_1: Posso prendere del miele per la gola?
+
+speaker_0: Certamente. Ottimo rimedio.
+
+speaker_1: Grazie dottò, spero di dormire una notte intera.
+
+speaker_0: Passerà presto. Buona guarigione.
+
+speaker_1: Grazie ancora. Arrivederci, dottò.
+
+speaker_0: Arrivederci e si rimetta presto.

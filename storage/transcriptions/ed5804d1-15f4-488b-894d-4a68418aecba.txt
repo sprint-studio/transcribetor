@@ -1,0 +1,199 @@
+================================================================================
+RAW TRANSCRIPTION METADATA
+================================================================================
+Job ID: ed5804d1-15f4-488b-894d-4a68418aecba
+Timestamp: 2025-10-22T06:49:12.866Z
+================================================================================
+speaker_0: Buongiorno, si accomodi pure. Mi dica, come mai oggi è venuto a trovarmi?
+
+speaker_1: Buongiorno dottor. Guardi, sono ormai dieci giorni che non mi sento proprio bene. All'inizio pensavo fosse solo un'influenza, ma la cosa non passa e anzi sembra peggiorare.
+
+speaker_0: Capisco. Mi descriva un po' i sintomi che ha avuto finora.
+
+speaker_1: E allora ho iniziato con un po' di mal di testa e debolezza. Poi mi è venuta la febbre, ma non alta, tipo 37 e mezzo, 38 massimo, che va e viene. Poi un senso di nausea costante, la pancia gonfia e ogni tanto dei dolori sotto le costole, più a destra.
+
+speaker_0: Sotto le costole destre, quindi nella zona del fegato. Interessante. Ha anche vomito o solo nausea?
+
+speaker_1: Ho vomitato due volte, ma più che altro quando mi forzavo a mangiare. Non riesco proprio a digerire niente. Mi resta tutto sullo stomaco.
+
+speaker_0: Capito. E le feci? Sono normali o ha notato qualcosa di diverso? Tipo colore più chiaro o presenza di muco?
+
+speaker_1: E adesso che ci penso sì, sono un po' più chiare del solito e a volte un po' molli.
+
+speaker_0: Bene, lo segno. E l'urina? Ha notato se è più scura del solito?
+
+speaker_1: Oddio sì, in effetti. Mi sembrava di bere poco, ma anche quando bevo resta scura, quasi color te.
+
+speaker_0: Ok, potrebbe esserci un problema epatico o biliare, ma non ci allarmiamo subito. Mi dica, ha avuto dolori addominali più forti dopo i pasti, soprattutto dopo aver mangiato grassi?
+
+speaker_1: Sì, soprattutto dopo aver mangiato pizza o roba unta. Mi prende come una fitta che sale fino alla spalla destra e mi toglie il respiro per qualche secondo.
+
+speaker_0: Quello è un segno tipico di colica biliare o calcoli alla cistifellea. Le è mai capitato prima?
+
+speaker_1: No, mai così. Solo qualche volta dopo una mangiata pesante, ma mai così continuo.
+
+speaker_0: Capito? Oltre ai dolori addominali, ha altri disturbi?
+
+speaker_1: Sì, una cosa strana: da qualche giorno ho come un formicolio alle mani e ai piedi. Non sempre, ma a volte mi sembra che le dita si addormentino, tipo quando uno si siede male.
+
+speaker_0: Mmm, interessante. Potrebbe essere legato a carenze vitaminiche o disturbi metabolici. Beve alcolici, anche occasionalmente?
+
+speaker_1: Sì, ma poco. Un bicchiere di vino a cena? Ogni tanto una birra con gli amici. Però sabato scorso ho partecipato a una cena aziendale e lì sì, ho bevuto un po' di più del solito.
+
+speaker_0: Capito. E da quando si è sentito male, rispetto a quella cena?
+
+speaker_1: Proprio il giorno dopo. Ho pensato a una sbornia, ma poi non è passato.
+
+speaker_0: Ha mangiato qualcosa di particolare quella sera?
+
+speaker_1: Eh sì, c'era pesce crudo, ostriche e una tartare di tonno. Poi carne, vino bianco, dolce. Un mix micidiale, ora che ci penso.
+
+speaker_0: Capisco. Potrebbe anche trattarsi di un'epatite alimentare o tossinfezione. Ha avuto contatti con qualcuno che è stato male negli stessi giorni?
+
+speaker_1: Sì, un collega ha avuto la febbre e vomito due giorni dopo quella cena, ma gli è già passata.
+
+speaker_0: Ok, questo è un indizio utile. Mi dica, ha viaggiato recentemente all'estero o mangiato cibo di dubbia provenienza?
+
+speaker_1: No, nessun viaggio. Però ho mangiato in un chiosco la settimana scorsa. Una piadina col pollo. Il pollo non sapeva proprio di fresco, ma avevo fame.
+
+speaker_0: Capisco. Oltre ai disturbi gastrointestinali, ha avuto dolori articolari, prurito o eruzioni cutanee?
+
+speaker_1: Adesso che lo dice, sì, mi prudono le braccia e ho delle macchioline rosse, ma non bolle. Tipo puntini che vanno e vengono.
+
+speaker_0: Bene, può essere un sintomo secondario, magari legato a una reazione epatica o a una risposta immunitaria. Ha perso peso negli ultimi giorni?
+
+speaker_1: Sì, quasi tre chili in una settimana, ma non sto praticamente mangiando.
+
+speaker_0: E il sonno? Dorme bene o ha disturbi anche lì?
+
+speaker_1: Dormo male, mi sveglio sudato, a volte con una sensazione di calore, come se avessi febbre, ma il termometro segna 37 e qualcosa.
+
+speaker_0: Capito. E il cuore? Palpitazioni, fiato corto, sensazione di svenimento?
+
+speaker_1: Qualche volta mi gira la testa quando mi alzo dal letto.
+
+speaker_0: Potrebbe essere legato alla disidratazione. Sta bevendo abbastanza acqua?
+
+speaker_1: Cerco di sì, ma mi viene la nausea.
+
+speaker_0: Bene. Ha assunto farmaci di recente?
+
+speaker_1: Solo Oki per il mal di testa e un paio di antiacidi.
+
+speaker_0: Va bene. Soffre di malattie croniche, tipo diabete, colesterolo alto, problemi di tiroide?
+
+speaker_1: No, niente di tutto questo, almeno che io sappia.
+
+speaker_0: Bene, ora le farò qualche domanda più mirata. Ha avuto recentemente tagli, ferite o tatuaggi nuovi?
+
+speaker_1: Sì, ho fatto un tatuaggio piccolo due settimane fa sulla caviglia.
+
+speaker_0: Interessante. Era un centro certificato o un tatuatore amatoriale?
+
+speaker_1: In uno studio. Però era la prima volta che andavo lì.
+
+speaker_0: Ok, non allarmiamoci, ma dovremo controllare anche eventuali infezioni virali trasmesse per via ematica.
+
+speaker_1: Tipo epatite?
+
+speaker_0: Esatto, o anche infezioni minori. È solo prudenza.
+
+speaker_1: Va bene, meglio controllare.
+
+speaker_0: Le chiedo ancora una cosa: ha avuto cambiamenti nell'appetito, nell'umore o nella concentrazione?
+
+speaker_1: Sì, sono sempre stanco, non riesco a concentrarmi e a volte mi sento un po' giù, come se fossi svuotato.
+
+speaker_0: Capisco, potrebbe essere legato al malessere generale, ma è bene segnalarlo.
+
+speaker_1: Dottor, mi devo preoccupare? Perché io non mi sento proprio me stesso e ogni giorno mi sembra di peggiorare.
+
+speaker_0: Guardi, non voglio spaventarla, ma ci sono diverse ipotesi. La più probabile è una forma di epatite virale o tossica, ma dobbiamo escludere anche mononucleosi, infezioni batteriche intestinali o reazioni a farmaci o alimenti.
+
+speaker_1: Ho capito, quindi serve qualche esame?
+
+speaker_0: Sì, le prescrivo subito un pacchetto di esami del sangue: emocromo completo, transaminasi, bilirubina totale e frazionata, gamma GT, amilasi, lipasi, markers epatici e un'ecografia addominale.
+
+speaker_1: Ok, posso farli in ospedale o in laboratorio privato?
+
+speaker_0: Dove preferisce? L'importante è che siano fatti presto.
+
+speaker_1: Va bene.
+
+speaker_0: Nel frattempo, segua alcune regole: niente alcolici, eviti cibi grassi e fritti, beva molta acqua e riposi.
+
+speaker_1: D'accordo.
+
+speaker_0: Ha qualcuno che può aiutarla in casa?
+
+speaker_1: Sì, la mia compagna, ma anche lei si lamenta di stanchezza.
+
+speaker_0: Allora consiglio di farle fare almeno gli esami base anche a lei.
+
+speaker_1: Va bene, glielo dico.
+
+speaker_0: Un'altra cosa: lei lavora a contatto con sostanze chimiche, solventi o altro?
+
+speaker_1: Sì, sono tecnico di laboratorio. Lavoriamo con reagenti, anche se usiamo sempre i guanti.
+
+speaker_0: Bene, non è da escludere un'intossicazione da solventi organici. Negli ultimi tempi avete cambiato prodotti?
+
+speaker_1: Sì, un nuovo disinfettante che ha un odore fortissimo. Da quando lo usiamo, in due o tre ci siamo sentiti strani.
+
+speaker_0: Interessante. Lo segno tra le cause possibili. Le consiglio di riferirlo anche al medico del lavoro.
+
+speaker_1: Lo farò.
+
+speaker_0: Le chiedo ancora: ha avuto dolori alla schiena, articolazioni o fastidi muscolari?
+
+speaker_1: Sì, soprattutto al collo e alle spalle. E a volte un dolore sordo dietro le scapole.
+
+speaker_0: Bene, potrebbe essere correlato all'infiammazione sistemica o al fegato.
+
+speaker_1: Ho anche notato che mi si gonfiano un po' le caviglie la sera.
+
+speaker_0: Bene che me lo dica. Potrebbe esserci una lieve ritenzione, ma la controlleremo con gli esami renali.
+
+speaker_1: Dotto', io di solito corro tre volte a settimana, ma ora non riesco neanche a salire le scale.
+
+speaker_0: Sì, deve sospendere l'attività fisica fino a che non abbiamo risultati.
+
+speaker_1: Capito?
+
+speaker_0: Bene, riassumo: febbricola persistente, nausea, urine scure, feci chiare, dolori addominali, perdita di peso, stanchezza e prurito. Tutto orienta verso una sofferenza epatica o biliare.
+
+speaker_1: Sì, direi che ci siamo.
+
+speaker_0: Quando ha il primo momento utile, vada a fare gli esami e li invii appena li riceve.
+
+speaker_1: Va bene.
+
+speaker_0: In caso di peggioramento improvviso, vada subito al pronto soccorso.
+
+speaker_1: Ok, chiaro?
+
+speaker_0: Ha qualche domanda?
+
+speaker_1: Sì, il fatto del tatuaggio mi spaventa un po'. Se fosse davvero epatite, si guarisce?
+
+speaker_0: Dipende dal tipo. L'epatite A si risolve completamente. La B e la C oggi si trattano molto bene con antivirali efficaci, ma non anticipiamo.
+
+speaker_1: Va bene, speriamo non sia niente di grave.
+
+speaker_0: Vedrà che la individuiamo e la curiamo nel modo giusto.
+
+speaker_1: Dotto', un'ultima cosa: mi si è ingrossato un linfonodo sotto l'ascella, può essere collegato?
+
+speaker_0: Sì, può essere una reazione infiammatoria. Lo controlleremo. Se non regredisce entro dieci giorni, faremo un'ecografia.
+
+speaker_1: Ok.
+
+speaker_0: Perfetto. Le preparo le richieste per gli esami, la dieta leggera e il certificato.
+
+speaker_1: Grazie mille, dottore. Davvero?
+
+speaker_0: Di nulla. Riposi, beva molto e mi tenga aggiornato.
+
+speaker_1: Lo farò. Arrivederci.
+
+speaker_0: Arrivederci e mi raccomando, non si preoccupi troppo. Vedrà che andrà tutto bene.

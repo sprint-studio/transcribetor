@@ -1,0 +1,33 @@
+# Bun
+node_modules
+dist
+*.lock
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Storage
+storage/audio/
+*.mp3
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+docs/
+examples/audio-generator/
+*.py
+*.sh

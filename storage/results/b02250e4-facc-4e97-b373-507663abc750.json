@@ -1,0 +1,45 @@
+{
+  "rawTranscription": "================================================================================\nRAW TRANSCRIPTION METADATA\n================================================================================\nJob ID: b02250e4-facc-4e97-b373-507663abc750\nTimestamp: 2025-10-17T13:29:17.815Z\n================================================================================\nSpeaker speaker_0: Buongiorno, si accomodi pure. Come si sente oggi?\n\nSpeaker speaker_1: Eh, maluccio, dottò. È da un paio di giorni che proprio non mi reggo in piedi.\n\nSpeaker speaker_0: Capisco. Mi racconti un po' meglio. Da quanto tempo ha iniziato a stare male?\n\nSpeaker speaker_1: Direi da sabato sera, più o meno. Prima avevo solo un po' di mal di gola. Poi domenica mi è venuta la febbre. Lunedì ero completamente a pezzi.\n\nSpeaker speaker_0: Ha misurato la temperatura?\n\nSpeaker speaker_1: Sì, trentotto e mezzo. Poi è salita fino a trentanove ieri notte. Stamattina era trentotto punto due, ma ho preso una tachipirina.\n\nSpeaker speaker_0: Oltre alla febbre, ha altri sintomi?\n\nSpeaker speaker_1: Eh sì, mi sento distrutto. Mal di testa, dolori alle ossa, tosse secca e la gola mi brucia.\n\nSpeaker speaker_0: Ha notato placche o gonfiore alle tonsille?\n\nSpeaker speaker_1: Non saprei dire. Vedo solo tutto rosso.\n\nSpeaker speaker_0: Bene, poi le do un'occhiata. Ha avuto nausea o diarrea?\n\nSpeaker speaker_1: No, solo un po' di stomaco chiuso.\n\nSpeaker speaker_0: Sta bevendo abbastanza?\n\nSpeaker speaker_1: Cerco di sì, ma ogni volta che bevo mi si chiude la gola.\n\nSpeaker speaker_0: Ottimo. Dorme bene la notte?\n\nSpeaker speaker_1: Male, mi sveglio in continuazione con i brividi.\n\nSpeaker speaker_0: Capisco. Ha preso altri farmaci oltre alla tachipirina?\n\nSpeaker speaker_1: Ieri un Oki, ma poi mi sono fermato.\n\nSpeaker speaker_0: Bene. È allergico a qualche medicinale?\n\nSpeaker speaker_1: No, mai avuto problemi.\n\nSpeaker speaker_0: Perfetto. In famiglia o al lavoro qualcuno con sintomi simili?\n\nSpeaker speaker_1: Eh sì, metà ufficio era a casa la settimana scorsa.\n\nSpeaker speaker_0: Probabilmente è influenza stagionale. Ha fatto il vaccino?\n\nSpeaker speaker_1: No, me ne dimentico sempre.\n\nSpeaker speaker_0: Succede. Ora le do un'occhiata alla gola. Dica \"ah\".\n\nSpeaker speaker_1: Aaah.\n\nSpeaker speaker_0: Vedo solo infiammazione, niente placche. Ascolto i polmoni. Bene, respiri. Perfetto. Polmoni puliti.\n\nSpeaker speaker_1: Meno male. Niente antibiotici, allora.\n\nSpeaker speaker_0: Esatto. Continui con tachipirina, riposo e molti liquidi.\n\nSpeaker speaker_1: Posso prendere del miele per la gola?\n\nSpeaker speaker_0: Certamente. Ottimo rimedio.\n\nSpeaker speaker_1: Grazie dottò, spero di dormire una notte intera.\n\nSpeaker speaker_0: Passerà presto. Buona guarigione.\n\nSpeaker speaker_1: Grazie ancora. Arrivederci, dottò.\n\nSpeaker speaker_0: Arrivederci e si rimetta presto.",
+  "doctorNotes": {
+    "summary": "Il paziente presenta sintomi influenzali da alcuni giorni, tra cui febbre alta, mal di testa, dolori articolari, tosse secca e mal di gola. Non ci sono segni di infezione batterica come placche o gonfiore alle tonsille. I polmoni risultano puliti all'auscultazione.",
+    "symptoms": [
+      "febbre",
+      "mal di testa",
+      "dolori articolari",
+      "tosse secca",
+      "mal di gola",
+      "brividi"
+    ],
+    "diagnosis": "Influenza stagionale",
+    "therapy": [
+      "Paracetamolo (Tachipirina) per ridurre la febbre",
+      "Riposo",
+      "Assunzione di molti liquidi",
+      "Miele per lenire la gola"
+    ],
+    "requestedExams": [],
+    "followUp": "Monitorare i sintomi e tornare se peggiorano o non migliorano entro una settimana",
+    "clinicalNotes": "Il paziente non ha ricevuto il vaccino antinfluenzale. Non ci sono allergie note ai farmaci. Consigliato l'uso di rimedi naturali come il miele per alleviare il mal di gola."
+  },
+  "patientNotes": {
+    "conditionExplanation": "Sembra che tu abbia l'influenza stagionale, che è comune in questo periodo. I sintomi includono febbre, mal di testa, dolori muscolari, tosse e mal di gola.",
+    "therapyInstructions": [
+      "Continua a prendere la Tachipirina per abbassare la febbre",
+      "Riposa il più possibile",
+      "Bevi molti liquidi per mantenerti idratato",
+      "Puoi usare il miele per alleviare il mal di gola"
+    ],
+    "recommendations": [
+      "Assicurati di bere abbastanza, anche se la gola è irritata",
+      "Evita sforzi fisici eccessivi finché non ti senti meglio"
+    ],
+    "nextVisit": "Torna dal medico se i sintomi peggiorano o non migliorano entro una settimana",
+    "warnings": [
+      "Evita di prendere antibiotici, poiché non sono necessari per l'influenza",
+      "Se la febbre supera i 39°C o persiste per più di tre giorni, contatta il medico"
+    ]
+  },
+  "metadata": {
+    "visitDateTime": "2025-10-22T08:21:20.474Z"
+  }
+}
