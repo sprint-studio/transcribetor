@@ -3,10 +3,7 @@
  */
 
 import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
-import type {
-  SpeechToTextChunkResponseModel,
-  SpeechToTextConvertResponse,
-} from "@elevenlabs/elevenlabs-js/api";
+import type { SpeechToTextChunkResponseModel } from "@elevenlabs/elevenlabs-js/api";
 
 export interface ElevenLabsTranscriptionResult {
   text: string;

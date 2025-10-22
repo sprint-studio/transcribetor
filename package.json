@@ -19,5 +19,6 @@
   },
   "dependencies": {
     "@elevenlabs/elevenlabs-js": "^2.19.0"
-  }
+  },
+  "packageManager": "bun@1.2.2"
 }
