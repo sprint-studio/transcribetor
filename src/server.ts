@@ -10,8 +10,9 @@ import type {
 } from "./types";
 import { TranscriptionService } from "./services/transcriptionService";
 import { JobManager } from "./services/jobManager";
-import { readdir, stat } from "node:fs/promises";
+import { readdir, stat, writeFile, readFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
+import { randomUUID } from "node:crypto";
 
 // Configurazione
 const PORT = process.env.PORT || 3000;
@@ -33,6 +34,9 @@ const transcriptionService = new TranscriptionService(
   OPENAI_API_KEY,
   jobManager
 );
+
+// Assicurati che la directory shares esista
+await mkdir("./storage/shares", { recursive: true });
 
 // Helper per parsare JSON dal body
 async function parseJsonBody(req: Request): Promise<any> {
@@ -414,6 +418,272 @@ const server = Bun.serve({
     }
 
     // ========================================
+    // ENDPOINT 6: POST /transcribe/:jobId/share
+    // Genera un link di condivisione per una trascrizione
+    // ========================================
+    const shareMatch = path.match(/^\/transcribe\/([^\/]+)\/share$/);
+    if (shareMatch && method === "POST") {
+      try {
+        const jobId = shareMatch[1];
+        if (!jobId) {
+          return errorResponse("Invalid job ID", 400);
+        }
+
+        // Verifica che la trascrizione esista
+        const rawTranscription = await transcriptionService.getRawTranscription(
+          jobId
+        );
+        if (!rawTranscription) {
+          return errorResponse("Transcription not found", 404);
+        }
+
+        // Parse body per ottenere eventuale password
+        const body = await parseJsonBody(req);
+        const password = body?.password;
+
+        // Genera ID univoco per la share
+        const shareId = randomUUID();
+
+        // Crea oggetto share
+        const shareData = {
+          shareId,
+          jobId,
+          transcription: rawTranscription,
+          password: password || null,
+          createdAt: new Date().toISOString(),
+        };
+
+        // Salva share su filesystem
+        const sharePath = join("./storage/shares", `${shareId}.json`);
+        await writeFile(sharePath, JSON.stringify(shareData, null, 2), "utf-8");
+
+        console.log(
+          `[Server] Share created: ${shareId} for job ${jobId}${
+            password ? " (password protected)" : ""
+          }`
+        );
+
+        return jsonResponse({
+          shareId,
+          message: "Share link created successfully",
+        });
+      } catch (error) {
+        console.error("[Server] Error in /transcribe/:jobId/share:", error);
+        return errorResponse(
+          error instanceof Error
+            ? error.message
+            : "Failed to create share link",
+          500
+        );
+      }
+    }
+
+    // ========================================
+    // ENDPOINT 7: GET /share/:shareId
+    // Visualizza una trascrizione condivisa
+    // ========================================
+    const shareViewMatch = path.match(/^\/share\/([^\/]+)$/);
+    if (shareViewMatch && method === "GET") {
+      try {
+        const shareId = shareViewMatch[1];
+        if (!shareId) {
+          return errorResponse("Invalid share ID", 400);
+        }
+
+        // Carica share data
+        const sharePath = join("./storage/shares", `${shareId}.json`);
+        const shareDataStr = await readFile(sharePath, "utf-8");
+        const shareData = JSON.parse(shareDataStr);
+
+        // Se protetto da password, mostra form di login
+        if (shareData.password) {
+          const html = `
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trascrizione Protetta</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-xl p-8 max-w-md w-full">
+    <h1 class="text-2xl font-bold text-gray-800 mb-2">🔒 Trascrizione Protetta</h1>
+    <p class="text-gray-600 mb-6">Questa trascrizione è protetta da password.</p>
+    
+    <form id="passwordForm">
+      <input
+        type="password"
+        id="password"
+        placeholder="Inserisci la password"
+        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent mb-4"
+        required
+      />
+      <button
+        type="submit"
+        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
+      >
+        Sblocca
+      </button>
+    </form>
+    
+    <div id="error" class="hidden mt-4 bg-red-50 border border-red-300 rounded-lg p-3 text-red-800 text-sm"></div>
+  </div>
+  
+  <script>
+    document.getElementById('passwordForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const password = document.getElementById('password').value;
+      const error = document.getElementById('error');
+      
+      try {
+        const response = await fetch(window.location.href, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password })
+        });
+        
+        if (response.ok) {
+          const data = await response.json();
+          document.body.innerHTML = \`
+            <div class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen p-4">
+              <div class="container mx-auto max-w-3xl py-8">
+                <div class="bg-white rounded-2xl shadow-xl p-8">
+                  <h1 class="text-3xl font-bold text-gray-800 mb-6">📝 Trascrizione</h1>
+                  <div class="bg-gray-50 border border-gray-300 rounded-lg p-6 max-h-96 overflow-y-auto">
+                    <pre class="whitespace-pre-wrap text-gray-800 font-sans">\${data.transcription}</pre>
+                  </div>
+                  <p class="text-sm text-gray-500 mt-4">Creata il: \${new Date(data.createdAt).toLocaleString('it-IT')}</p>
+                </div>
+              </div>
+            </div>
+          \`;
+        } else {
+          error.textContent = 'Password errata';
+          error.classList.remove('hidden');
+        }
+      } catch (err) {
+        error.textContent = 'Errore durante la verifica';
+        error.classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>`;
+          return new Response(html, {
+            status: 200,
+            headers: { "Content-Type": "text/html" },
+          });
+        }
+
+        // Se non protetto, mostra direttamente
+        const html = `
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trascrizione Condivisa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen p-4">
+  <div class="container mx-auto max-w-3xl py-8">
+    <div class="bg-white rounded-2xl shadow-xl p-8">
+      <h1 class="text-3xl font-bold text-gray-800 mb-6">📝 Trascrizione</h1>
+      <div class="bg-gray-50 border border-gray-300 rounded-lg p-6 max-h-96 overflow-y-auto">
+        <pre class="whitespace-pre-wrap text-gray-800 font-sans">${
+          shareData.transcription
+        }</pre>
+      </div>
+      <p class="text-sm text-gray-500 mt-4">Creata il: ${new Date(
+        shareData.createdAt
+      ).toLocaleString("it-IT")}</p>
+    </div>
+  </div>
+</body>
+</html>`;
+
+        return new Response(html, {
+          status: 200,
+          headers: { "Content-Type": "text/html" },
+        });
+      } catch (error) {
+        console.error("[Server] Error in /share/:shareId:", error);
+
+        // Se il file non esiste
+        if (error instanceof Error && error.message.includes("ENOENT")) {
+          const html = `
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Link Non Trovato</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-xl p-8 max-w-md w-full text-center">
+    <div class="text-6xl mb-4">🔍</div>
+    <h1 class="text-2xl font-bold text-gray-800 mb-2">Link Non Trovato</h1>
+    <p class="text-gray-600">Questo link di condivisione non esiste o è scaduto.</p>
+  </div>
+</body>
+</html>`;
+          return new Response(html, {
+            status: 404,
+            headers: { "Content-Type": "text/html" },
+          });
+        }
+
+        return errorResponse(
+          error instanceof Error
+            ? error.message
+            : "Failed to load shared transcription",
+          500
+        );
+      }
+    }
+
+    // ========================================
+    // ENDPOINT 8: POST /share/:shareId
+    // Verifica password per trascrizione protetta
+    // ========================================
+    if (shareViewMatch && method === "POST") {
+      try {
+        const shareId = shareViewMatch[1];
+        if (!shareId) {
+          return errorResponse("Invalid share ID", 400);
+        }
+
+        // Carica share data
+        const sharePath = join("./storage/shares", `${shareId}.json`);
+        const shareDataStr = await readFile(sharePath, "utf-8");
+        const shareData = JSON.parse(shareDataStr);
+
+        // Parse body per ottenere password
+        const body = await parseJsonBody(req);
+        const password = body?.password;
+
+        // Verifica password
+        if (shareData.password !== password) {
+          return errorResponse("Invalid password", 401);
+        }
+
+        // Password corretta, ritorna la trascrizione
+        return jsonResponse({
+          transcription: shareData.transcription,
+          createdAt: shareData.createdAt,
+        });
+      } catch (error) {
+        console.error("[Server] Error in POST /share/:shareId:", error);
+        return errorResponse(
+          error instanceof Error ? error.message : "Failed to verify password",
+          500
+        );
+      }
+    }
+
+    // ========================================
     // ENDPOINT EXTRA: GET /health
     // Health check e statistiche
     // ========================================
@@ -421,8 +691,8 @@ const server = Bun.serve({
       const stats = transcriptionService.getServiceStats();
       return jsonResponse({
         status: "ok",
-        service: "Medical Interview Transcription Service",
-        version: "1.0.0",
+        service: "Voice Transcription Service",
+        version: "2.0.0",
         stats,
         timestamp: new Date().toISOString(),
       });
@@ -451,20 +721,14 @@ const server = Bun.serve({
   },
 });
 
-console.log(
-  `[Server] Medical Interview Transcription Service started on port ${PORT}`
-);
+console.log(`[Server] Voice Transcription Service started on port ${PORT}`);
 console.log(`\n🌐 Frontend available at: http://localhost:${PORT}\n`);
 console.log(`[Server] API Endpoints:`);
-console.log(
-  `  - POST /transcribe - Start audio transcription (Eleven Labs only)`
-);
-console.log(`  - GET /transcribe/list - List all existing transcriptions`);
+console.log(`  - POST /transcribe - Start audio transcription`);
 console.log(`  - GET /transcribe/:jobId/status - Check transcription status`);
 console.log(
   `  - GET /transcribe/:jobId/raw - Download raw transcription (TXT)`
 );
-console.log(
-  `  - GET /transcribe/:jobId/annotate - Annotate with OpenAI and get result (JSON)`
-);
+console.log(`  - POST /transcribe/:jobId/share - Generate shareable link`);
+console.log(`  - GET /share/:shareId - View shared transcription`);
 console.log(`  - GET /health - Health check and statistics`);

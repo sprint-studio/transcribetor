@@ -3,27 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Medical Interview Transcription</title>
+    <title>Voice Transcription</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-      .recording {
+      .recording-pulse {
         animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
       }
       @keyframes pulse {
         0%,
         100% {
           opacity: 1;
+          transform: scale(1);
         }
         50% {
-          opacity: 0.5;
+          opacity: 0.8;
+          transform: scale(1.05);
         }
       }
       .spinner {
         border: 3px solid #f3f4f6;
         border-top: 3px solid #3b82f6;
         border-radius: 50%;
-        width: 24px;
-        height: 24px;
+        width: 32px;
+        height: 32px;
         animation: spin 1s linear infinite;
       }
       @keyframes spin {
@@ -34,65 +36,58 @@
           transform: rotate(360deg);
         }
       }
+      .fade-in {
+        animation: fadeIn 0.3s ease-in;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
     </style>
   </head>
-  <body class="bg-gray-50 min-h-screen">
-    <div class="container mx-auto px-4 py-8 max-w-4xl">
+  <body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-3xl">
       <!-- Header -->
-      <div class="bg-white rounded-lg shadow-md p-6 mb-6">
-        <h1 class="text-3xl font-bold text-gray-800 mb-2">
-          🎙️ Medical Interview Transcription
+      <div class="text-center mb-8">
+        <h1 class="text-4xl font-bold text-gray-800 mb-2">
+          🎙️ Trascrizione Vocale
         </h1>
         <p class="text-gray-600">
-          Record a medical interview, get AI-powered transcription and
-          annotation
+          Registra la tua voce e condividi la trascrizione
         </p>
       </div>
 
-      <!-- Recording Section -->
-      <div class="bg-white rounded-lg shadow-md p-6 mb-6">
-        <h2 class="text-xl font-semibold text-gray-800 mb-4">1. Get Audio</h2>
-
-        <!-- Tab Selection -->
-        <div class="flex border-b border-gray-200 mb-6">
-          <button
-            id="recordTab"
-            class="px-4 py-2 font-medium text-blue-600 border-b-2 border-blue-600 focus:outline-none"
-          >
-            🎙️ Record
-          </button>
-          <button
-            id="uploadTab"
-            class="px-4 py-2 font-medium text-gray-600 border-b-2 border-transparent hover:text-blue-600 focus:outline-none"
-          >
-            📁 Upload File
-          </button>
-          <button
-            id="existingTab"
-            class="px-4 py-2 font-medium text-gray-600 border-b-2 border-transparent hover:text-blue-600 focus:outline-none"
-          >
-            📋 Existing Transcriptions
-          </button>
-        </div>
-
-        <!-- Record Tab Content -->
-        <div id="recordContent" class="flex flex-col items-center space-y-4">
-          <!-- Recording Status -->
-          <div id="recordingStatus" class="text-center hidden">
-            <div class="inline-flex items-center space-x-2 text-red-600">
-              <div class="w-3 h-3 bg-red-600 rounded-full recording"></div>
-              <span class="font-medium">Recording...</span>
-              <span id="recordingTime" class="text-gray-600">00:00</span>
+      <!-- Main Content Card -->
+      <div class="bg-white rounded-2xl shadow-xl p-8">
+        <!-- Recording Section -->
+        <div id="recordingSection" class="text-center">
+          <!-- Recording Time Display -->
+          <div id="recordingTime" class="mb-6 hidden">
+            <div
+              class="inline-flex items-center space-x-3 bg-red-50 px-6 py-3 rounded-full"
+            >
+              <div
+                class="w-4 h-4 bg-red-600 rounded-full recording-pulse"
+              ></div>
+              <span class="text-2xl font-bold text-red-600" id="timer"
+                >00:00</span
+              >
             </div>
           </div>
 
-          <!-- Record Button -->
+          <!-- Record Button (Large, centered) -->
           <button
             id="recordBtn"
-            class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors flex items-center space-x-2 disabled:bg-gray-400 disabled:cursor-not-allowed"
+            class="mb-6 bg-blue-600 hover:bg-blue-700 text-white font-bold py-6 px-12 rounded-full text-xl transition-all transform hover:scale-105 shadow-lg flex items-center space-x-3 mx-auto"
           >
             <svg
-              class="w-5 h-5"
+              class="w-8 h-8"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -104,344 +99,90 @@
                 d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"
               />
             </svg>
-            <span>Start Recording</span>
+            <span>Inizia Registrazione</span>
           </button>
 
-          <!-- Stop Button (hidden initially) -->
+          <!-- Stop Button (shown during recording) -->
           <button
             id="stopBtn"
-            class="bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors hidden"
+            class="hidden mb-6 bg-red-600 hover:bg-red-700 text-white font-bold py-6 px-12 rounded-full text-xl transition-all transform hover:scale-105 shadow-lg mx-auto flex items-center space-x-3"
           >
-            ⏹️ Stop Recording
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+            </svg>
+            <span>Ferma Registrazione</span>
           </button>
 
           <!-- Audio Preview -->
-          <div id="audioPreview" class="w-full hidden">
-            <p class="text-sm text-gray-600 mb-2">Recorded Audio:</p>
-            <audio id="audioPlayer" controls class="w-full"></audio>
+          <div id="audioPreview" class="hidden fade-in">
+            <audio id="audioPlayer" controls class="w-full mb-4"></audio>
           </div>
         </div>
 
-        <!-- Upload Tab Content -->
-        <div id="uploadContent" class="hidden">
+        <!-- Transcription Processing Section -->
+        <div id="processingSection" class="hidden fade-in text-center">
           <div class="flex flex-col items-center space-y-4">
-            <!-- File Upload Area -->
-            <div
-              id="dropZone"
-              class="w-full border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-500 transition-colors cursor-pointer bg-gray-50"
-            >
-              <input
-                type="file"
-                id="fileInput"
-                accept="audio/*,.mp3,.wav,.m4a,.webm,.ogg,.flac"
-                class="hidden"
-              />
-              <svg
-                class="mx-auto h-12 w-12 text-gray-400"
-                stroke="currentColor"
-                fill="none"
-                viewBox="0 0 48 48"
-              >
-                <path
-                  d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-              <p class="mt-2 text-sm text-gray-600">
-                <span class="font-semibold text-blue-600">Click to upload</span>
-                or drag and drop
-              </p>
-              <p class="text-xs text-gray-500 mt-1">
-                MP3, WAV, M4A, WebM, OGG, FLAC (max 100MB)
-              </p>
-            </div>
-
-            <!-- Selected File Info -->
-            <div id="fileInfo" class="w-full hidden">
-              <div
-                class="bg-blue-50 border border-blue-200 rounded-lg p-4 flex items-center justify-between"
-              >
-                <div class="flex items-center space-x-3">
-                  <svg
-                    class="w-8 h-8 text-blue-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"
-                    />
-                  </svg>
-                  <div>
-                    <p
-                      id="fileName"
-                      class="text-sm font-semibold text-gray-800"
-                    ></p>
-                    <p id="fileSize" class="text-xs text-gray-600"></p>
-                  </div>
-                </div>
-                <button
-                  id="removeFileBtn"
-                  class="text-red-600 hover:text-red-800 font-medium text-sm"
-                >
-                  Remove
-                </button>
-              </div>
-
-              <!-- Audio Preview -->
-              <audio
-                id="uploadedAudioPlayer"
-                controls
-                class="w-full mt-3"
-              ></audio>
-
-              <!-- Upload Button -->
-              <button
-                id="uploadBtn"
-                class="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors flex items-center justify-center space-x-2"
-              >
-                <svg
-                  class="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
-                  />
-                </svg>
-                <span>Start Transcription</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Existing Transcriptions Tab Content -->
-        <div id="existingContent" class="hidden">
-          <div class="space-y-4">
-            <!-- Loading State -->
-            <div
-              id="loadingTranscriptions"
-              class="flex items-center justify-center py-8"
-            >
-              <div class="spinner"></div>
-              <span class="ml-3 text-gray-700">Loading transcriptions...</span>
-            </div>
-
-            <!-- Empty State -->
-            <div id="emptyTranscriptions" class="hidden text-center py-8">
-              <svg
-                class="mx-auto h-12 w-12 text-gray-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                />
-              </svg>
-              <p class="mt-2 text-gray-600">No transcriptions found</p>
-              <p class="text-sm text-gray-500">
-                Start by recording or uploading audio
-              </p>
-            </div>
-
-            <!-- Transcriptions List -->
-            <div id="transcriptionsList" class="hidden space-y-3">
-              <!-- Will be populated dynamically -->
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Upload & Transcription Section -->
-      <div
-        id="transcriptionSection"
-        class="bg-white rounded-lg shadow-md p-6 mb-6 hidden"
-      >
-        <h2 class="text-xl font-semibold text-gray-800 mb-4">
-          2. Transcription Status
-        </h2>
-
-        <!-- Status Display -->
-        <div id="statusDisplay" class="space-y-3">
-          <div id="spinnerContainer" class="flex items-center space-x-3">
             <div class="spinner"></div>
-            <span class="text-gray-700">Processing transcription...</span>
-          </div>
-
-          <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
-            <p class="text-sm text-gray-700">
-              <strong>Job ID:</strong>
-              <span id="jobId" class="font-mono text-blue-600"></span>
+            <p class="text-lg text-gray-700 font-medium">
+              Trascrizione in corso...
             </p>
-            <p class="text-sm text-gray-700 mt-2">
-              <strong>Status:</strong>
-              <span id="statusText" class="font-semibold text-blue-600"></span>
-            </p>
-            <p id="statusMessage" class="text-sm text-gray-600 mt-1"></p>
-          </div>
-
-          <!-- Progress Bar -->
-          <div class="w-full bg-gray-200 rounded-full h-2.5">
-            <div
-              id="progressBar"
-              class="bg-blue-600 h-2.5 rounded-full transition-all duration-500"
-              style="width: 0%"
-            ></div>
+            <div class="w-full bg-gray-200 rounded-full h-3 max-w-md">
+              <div
+                id="progressBar"
+                class="bg-blue-600 h-3 rounded-full transition-all duration-500"
+                style="width: 0%"
+              ></div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Raw Transcription Section -->
-      <div
-        id="rawSection"
-        class="bg-white rounded-lg shadow-md p-6 mb-6 hidden"
-      >
-        <h2 class="text-xl font-semibold text-gray-800 mb-4">
-          3. Raw Transcription
-        </h2>
+        <!-- Transcription Result Section -->
+        <div id="resultSection" class="hidden fade-in">
+          <h2 class="text-2xl font-bold text-gray-800 mb-4">📝 Trascrizione</h2>
 
-        <div class="space-y-3">
           <div
-            id="rawContent"
-            class="bg-gray-50 border border-gray-300 rounded-lg p-4 max-h-64 overflow-y-auto"
+            class="bg-gray-50 border border-gray-300 rounded-lg p-6 mb-6 max-h-96 overflow-y-auto"
           >
-            <p class="text-gray-600 text-sm">
-              Transcription will appear here...
-            </p>
+            <pre
+              id="transcriptionText"
+              class="whitespace-pre-wrap text-gray-800 font-sans"
+            ></pre>
           </div>
 
-          <button
-            id="downloadRawBtn"
-            class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors flex items-center space-x-2"
-          >
-            <svg
-              class="w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
-              />
-            </svg>
-            <span>Download Raw Transcription</span>
-          </button>
-        </div>
-      </div>
+          <!-- Share Section -->
+          <div class="border-t border-gray-200 pt-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">🔗 Condividi</h3>
 
-      <!-- Annotation Section -->
-      <div
-        id="annotationSection"
-        class="bg-white rounded-lg shadow-md p-6 mb-6 hidden"
-      >
-        <h2 class="text-xl font-semibold text-gray-800 mb-4">
-          4. AI Annotation (OpenAI)
-        </h2>
-
-        <div class="space-y-4">
-          <!-- Annotate Button -->
-          <button
-            id="annotateBtn"
-            class="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors flex items-center space-x-2 disabled:bg-gray-400"
-          >
-            <svg
-              class="w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
-              />
-            </svg>
-            <span>Start AI Annotation</span>
-          </button>
-
-          <!-- Annotation Processing -->
-          <div id="annotationProcessing" class="hidden">
-            <div class="flex items-center space-x-3">
-              <div class="spinner"></div>
-              <span class="text-gray-700">Processing with OpenAI...</span>
-            </div>
-          </div>
-
-          <!-- Annotation Result -->
-          <div id="annotationResult" class="hidden">
-            <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
-              <h3 class="font-semibold text-purple-900 mb-3">
-                Annotation Result:
-              </h3>
-
-              <!-- Result View Tabs -->
-              <div class="flex border-b border-purple-300 mb-4">
-                <button
-                  id="summaryViewTab"
-                  class="px-4 py-2 font-medium text-purple-600 border-b-2 border-purple-600 focus:outline-none"
+            <!-- Password Option -->
+            <div class="mb-4">
+              <label class="flex items-center space-x-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  id="passwordToggle"
+                  class="w-5 h-5 text-blue-600 rounded"
+                />
+                <span class="text-gray-700 font-medium"
+                  >Proteggi con password</span
                 >
-                  📝 Summary
-                </button>
-                <button
-                  id="simpleViewTab"
-                  class="px-4 py-2 font-medium text-gray-600 border-b-2 border-transparent hover:text-purple-600 focus:outline-none"
-                >
-                  📋 Detailed View
-                </button>
-                <button
-                  id="jsonViewTab"
-                  class="px-4 py-2 font-medium text-gray-600 border-b-2 border-transparent hover:text-purple-600 focus:outline-none"
-                >
-                  💻 JSON View
-                </button>
-              </div>
+              </label>
 
-              <!-- Summary View Content -->
-              <div
-                id="summaryViewContent"
-                class="bg-white p-4 rounded border border-purple-300 max-h-96 overflow-y-auto"
-              >
-                <!-- Will be populated dynamically -->
+              <div id="passwordInput" class="hidden mt-3">
+                <input
+                  type="password"
+                  id="sharePassword"
+                  placeholder="Inserisci una password"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                />
               </div>
-
-              <!-- Simple View Content -->
-              <div
-                id="simpleViewContent"
-                class="hidden bg-white p-4 rounded border border-purple-300 max-h-96 overflow-y-auto"
-              >
-                <!-- Will be populated dynamically -->
-              </div>
-
-              <!-- JSON View Content -->
-              <pre
-                id="jsonViewContent"
-                class="hidden bg-white p-4 rounded border border-purple-300 text-sm overflow-x-auto max-h-96 overflow-y-auto"
-              ></pre>
             </div>
 
+            <!-- Share Button -->
             <button
-              id="downloadAnnotationBtn"
-              class="mt-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors flex items-center space-x-2"
+              id="shareBtn"
+              class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-6 rounded-lg text-lg transition-colors flex items-center justify-center space-x-2"
             >
               <svg
-                class="w-5 h-5"
+                class="w-6 h-6"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -450,21 +191,95 @@
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   stroke-width="2"
-                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                  d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"
                 />
               </svg>
-              <span>Download Annotation Result (JSON)</span>
+              <span>Genera Link di Condivisione</span>
             </button>
+
+            <!-- Link Display -->
+            <div id="shareResult" class="hidden mt-4 fade-in">
+              <div class="bg-green-50 border-2 border-green-300 rounded-lg p-4">
+                <p class="text-sm font-medium text-green-800 mb-2">
+                  ✅ Link generato con successo!
+                </p>
+                <div
+                  class="flex items-center space-x-2 bg-white px-4 py-3 rounded border border-green-300"
+                >
+                  <input
+                    type="text"
+                    id="shareLink"
+                    readonly
+                    class="flex-1 bg-transparent text-gray-800 font-mono text-sm focus:outline-none"
+                  />
+                  <button
+                    id="copyBtn"
+                    class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded transition-colors flex items-center space-x-1"
+                  >
+                    <svg
+                      class="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                      />
+                    </svg>
+                    <span id="copyBtnText">Copia</span>
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
+
+          <!-- New Recording Button -->
+          <button
+            id="newRecordingBtn"
+            class="mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors flex items-center justify-center space-x-2"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 4v16m8-8H4"
+              />
+            </svg>
+            <span>Nuova Registrazione</span>
+          </button>
         </div>
       </div>
 
       <!-- Error Display -->
-      <div id="errorDisplay" class="hidden">
+      <div id="errorDisplay" class="hidden mt-6 fade-in">
         <div
-          class="bg-red-50 border border-red-300 rounded-lg p-4 text-red-800"
+          class="bg-red-50 border-2 border-red-300 rounded-lg p-4 text-red-800"
         >
-          <h3 class="font-semibold mb-2">❌ Error</h3>
+          <h3 class="font-bold mb-2 flex items-center space-x-2">
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+            <span>Errore</span>
+          </h3>
           <p id="errorMessage"></p>
         </div>
       </div>
@@ -472,7 +287,6 @@
 
     <script>
       // Configuration
-      // Use window.location.origin to work in any deployment environment
       const API_BASE_URL = window.location.origin
       const POLL_INTERVAL = 2000 // Poll every 2 seconds
 
@@ -484,53 +298,29 @@
       let currentJobId = null
       let statusPollInterval = null
       let recordedBlob = null
-      let annotationData = null
+      let transcriptionText = ''
 
       // DOM Elements
-      const recordTab = document.getElementById('recordTab')
-      const uploadTab = document.getElementById('uploadTab')
-      const existingTab = document.getElementById('existingTab')
-      const recordContent = document.getElementById('recordContent')
-      const uploadContent = document.getElementById('uploadContent')
-      const existingContent = document.getElementById('existingContent')
-      const loadingTranscriptions = document.getElementById('loadingTranscriptions')
-      const emptyTranscriptions = document.getElementById('emptyTranscriptions')
-      const transcriptionsList = document.getElementById('transcriptionsList')
       const recordBtn = document.getElementById('recordBtn')
       const stopBtn = document.getElementById('stopBtn')
-      const recordingStatus = document.getElementById('recordingStatus')
-      const recordingTime = document.getElementById('recordingTime')
+      const recordingTimeEl = document.getElementById('recordingTime')
+      const timerEl = document.getElementById('timer')
       const audioPreview = document.getElementById('audioPreview')
       const audioPlayer = document.getElementById('audioPlayer')
-      const dropZone = document.getElementById('dropZone')
-      const fileInput = document.getElementById('fileInput')
-      const fileInfo = document.getElementById('fileInfo')
-      const fileName = document.getElementById('fileName')
-      const fileSize = document.getElementById('fileSize')
-      const uploadedAudioPlayer = document.getElementById('uploadedAudioPlayer')
-      const removeFileBtn = document.getElementById('removeFileBtn')
-      const uploadBtn = document.getElementById('uploadBtn')
-      const transcriptionSection = document.getElementById('transcriptionSection')
-      const statusDisplay = document.getElementById('statusDisplay')
-      const spinnerContainer = document.getElementById('spinnerContainer')
-      const jobIdEl = document.getElementById('jobId')
-      const statusText = document.getElementById('statusText')
-      const statusMessage = document.getElementById('statusMessage')
+      const recordingSection = document.getElementById('recordingSection')
+      const processingSection = document.getElementById('processingSection')
       const progressBar = document.getElementById('progressBar')
-      const rawSection = document.getElementById('rawSection')
-      const rawContent = document.getElementById('rawContent')
-      const downloadRawBtn = document.getElementById('downloadRawBtn')
-      const annotationSection = document.getElementById('annotationSection')
-      const annotateBtn = document.getElementById('annotateBtn')
-      const annotationProcessing = document.getElementById('annotationProcessing')
-      const annotationResult = document.getElementById('annotationResult')
-      const summaryViewTab = document.getElementById('summaryViewTab')
-      const simpleViewTab = document.getElementById('simpleViewTab')
-      const jsonViewTab = document.getElementById('jsonViewTab')
-      const summaryViewContent = document.getElementById('summaryViewContent')
-      const simpleViewContent = document.getElementById('simpleViewContent')
-      const jsonViewContent = document.getElementById('jsonViewContent')
-      const downloadAnnotationBtn = document.getElementById('downloadAnnotationBtn')
+      const resultSection = document.getElementById('resultSection')
+      const transcriptionTextEl = document.getElementById('transcriptionText')
+      const passwordToggle = document.getElementById('passwordToggle')
+      const passwordInput = document.getElementById('passwordInput')
+      const sharePassword = document.getElementById('sharePassword')
+      const shareBtn = document.getElementById('shareBtn')
+      const shareResult = document.getElementById('shareResult')
+      const shareLink = document.getElementById('shareLink')
+      const copyBtn = document.getElementById('copyBtn')
+      const copyBtnText = document.getElementById('copyBtnText')
+      const newRecordingBtn = document.getElementById('newRecordingBtn')
       const errorDisplay = document.getElementById('errorDisplay')
       const errorMessage = document.getElementById('errorMessage')
 
@@ -539,502 +329,26 @@
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
           console.log('Microphone access granted')
-          stream.getTracks().forEach(track => track.stop()) // Stop the test stream
+          stream.getTracks().forEach(track => track.stop())
         } catch (error) {
-          showError('Microphone access denied. Please allow microphone access.')
+          showError('Accesso al microfono negato. Per favore consenti l\'accesso al microfono.')
         }
       }
 
-      // Annotation Result View Switching
-      function switchAnnotationView(activeView) {
-        // Reset all tabs
-        summaryViewTab.classList.remove('text-purple-600', 'border-purple-600')
-        summaryViewTab.classList.add('text-gray-600', 'border-transparent')
-        simpleViewTab.classList.remove('text-purple-600', 'border-purple-600')
-        simpleViewTab.classList.add('text-gray-600', 'border-transparent')
-        jsonViewTab.classList.remove('text-purple-600', 'border-purple-600')
-        jsonViewTab.classList.add('text-gray-600', 'border-transparent')
-
-        // Hide all content
-        summaryViewContent.classList.add('hidden')
-        simpleViewContent.classList.add('hidden')
-        jsonViewContent.classList.add('hidden')
-
-        // Show active view
-        if (activeView === 'summary') {
-          summaryViewTab.classList.add('text-purple-600', 'border-purple-600')
-          summaryViewTab.classList.remove('text-gray-600', 'border-transparent')
-          summaryViewContent.classList.remove('hidden')
-        } else if (activeView === 'simple') {
-          simpleViewTab.classList.add('text-purple-600', 'border-purple-600')
-          simpleViewTab.classList.remove('text-gray-600', 'border-transparent')
-          simpleViewContent.classList.remove('hidden')
+      // Password Toggle
+      passwordToggle.addEventListener('change', (e) => {
+        if (e.target.checked) {
+          passwordInput.classList.remove('hidden')
         } else {
-          jsonViewTab.classList.add('text-purple-600', 'border-purple-600')
-          jsonViewTab.classList.remove('text-gray-600', 'border-transparent')
-          jsonViewContent.classList.remove('hidden')
-        }
-      }
-
-      summaryViewTab.addEventListener('click', () => switchAnnotationView('summary'))
-      simpleViewTab.addEventListener('click', () => switchAnnotationView('simple'))
-      jsonViewTab.addEventListener('click', () => switchAnnotationView('json'))
-
-      // Render Summary View
-      function renderSummaryView(data) {
-        console.log('[SummaryView] Rendering data:', data)
-
-        if (!data) {
-          return '<p class="text-gray-500">No data available</p>'
-        }
-
-        // Handle case where data might be wrapped in another object
-        const actualData = data.result || data
-
-        let html = '<div class="space-y-6">'
-
-        // FOR DOCTOR Section
-        if (actualData.doctorNotes) {
-          html += '<div class="bg-blue-50 border-2 border-blue-300 rounded-lg p-5">'
-          html += '<h3 class="text-xl font-bold text-blue-900 mb-4">👨‍⚕️ For Doctor</h3>'
-
-          // Title: Diagnosis
-          if (actualData.doctorNotes.diagnosis) {
-            html += '<div class="mb-4">'
-            html += '<h4 class="text-lg font-semibold text-blue-900 mb-2">Diagnosis / Suspected Condition:</h4>'
-            html += `<p class="text-blue-900 text-xl font-bold">${actualData.doctorNotes.diagnosis}</p>`
-            html += '</div>'
-          }
-
-          // Description: Symptoms, Therapy, Follow-up
-          html += '<div class="space-y-3">'
-
-          // Symptoms
-          if (actualData.doctorNotes.symptoms && actualData.doctorNotes.symptoms.length > 0) {
-            html += '<div>'
-            html += '<p class="font-semibold text-blue-900 mb-1">Symptoms:</p>'
-            html += `<p class="text-blue-800">${actualData.doctorNotes.symptoms.join(', ')}</p>`
-            html += '</div>'
-          }
-
-          // Therapy
-          if (actualData.doctorNotes.therapy && actualData.doctorNotes.therapy.length > 0) {
-            html += '<div>'
-            html += '<p class="font-semibold text-blue-900 mb-1">Therapy:</p>'
-            html += `<p class="text-blue-800">${actualData.doctorNotes.therapy.join('; ')}</p>`
-            html += '</div>'
-          }
-
-          // Follow-up
-          if (actualData.doctorNotes.followUp) {
-            html += '<div>'
-            html += '<p class="font-semibold text-blue-900 mb-1">Follow-up:</p>'
-            html += `<p class="text-blue-800">${actualData.doctorNotes.followUp}</p>`
-            html += '</div>'
-          }
-
-          html += '</div></div>'
-        }
-
-        // FOR PATIENT Section
-        if (actualData.patientNotes) {
-          html += '<div class="bg-green-50 border-2 border-green-300 rounded-lg p-5">'
-          html += '<h3 class="text-xl font-bold text-green-900 mb-4">👤 For Patient</h3>'
-
-          // Title: Condition Explanation
-          if (actualData.patientNotes.conditionExplanation) {
-            html += '<div class="mb-4">'
-            html += '<h4 class="text-lg font-semibold text-green-900 mb-2">What you have:</h4>'
-            html += `<p class="text-green-900 text-lg">${actualData.patientNotes.conditionExplanation}</p>`
-            html += '</div>'
-          }
-
-          // Description: Only recommendations and therapy
-          html += '<div class="space-y-3">'
-
-          // Therapy Instructions
-          if (actualData.patientNotes.therapyInstructions && actualData.patientNotes.therapyInstructions.length > 0) {
-            html += '<div>'
-            html += '<p class="font-semibold text-green-900 mb-2">💊 What to do:</p>'
-            html += '<ul class="space-y-1 ml-4">'
-            actualData.patientNotes.therapyInstructions.forEach(instruction => {
-              html += `<li class="text-green-800">• ${instruction}</li>`
-            })
-            html += '</ul></div>'
-          }
-
-          // Recommendations
-          if (actualData.patientNotes.recommendations && actualData.patientNotes.recommendations.length > 0) {
-            html += '<div>'
-            html += '<p class="font-semibold text-green-900 mb-2">✅ Recommendations:</p>'
-            html += '<ul class="space-y-1 ml-4">'
-            actualData.patientNotes.recommendations.forEach(rec => {
-              html += `<li class="text-green-800">• ${rec}</li>`
-            })
-            html += '</ul></div>'
-          }
-
-          html += '</div></div>'
-        }
-
-        html += '</div>'
-
-        return html
-      }
-
-      // Render Simple View
-      function renderSimpleView(data) {
-        console.log('[SimpleView] Rendering data:', data)
-
-        if (!data) {
-          return '<p class="text-gray-500">No data available</p>'
-        }
-
-        // Handle case where data might be wrapped in another object
-        const actualData = data.result || data
-
-        let html = '<div class="space-y-6">'
-
-        // Visit Information
-        if (actualData.metadata && actualData.metadata.visitDateTime) {
-          const visitDate = new Date(actualData.metadata.visitDateTime).toLocaleString('it-IT', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit'
-          })
-          html += '<div class="bg-blue-50 border border-blue-200 rounded-lg p-4">'
-          html += '<h4 class="text-lg font-semibold text-blue-900 mb-2">📅 Visit Information</h4>'
-          html += `<p class="text-blue-800"><span class="font-medium">Date:</span> ${visitDate}</p>`
-          html += '</div>'
-        }
-
-        // Doctor's Notes Section
-        if (actualData.doctorNotes) {
-          html += '<div class="border-b border-gray-200 pb-4">'
-          html += '<h4 class="text-lg font-semibold text-gray-800 mb-3">👨‍⚕️ Doctor\'s Notes</h4>'
-          html += '<div class="space-y-4">'
-
-          // Summary
-          if (actualData.doctorNotes.summary) {
-            html += '<div class="bg-gray-50 p-3 rounded-lg">'
-            html += '<p class="text-sm font-medium text-gray-700 mb-1">Summary:</p>'
-            html += `<p class="text-gray-900">${actualData.doctorNotes.summary}</p>`
-            html += '</div>'
-          }
-
-          // Symptoms
-          if (actualData.doctorNotes.symptoms && actualData.doctorNotes.symptoms.length > 0) {
-            html += '<div>'
-            html += '<p class="text-sm font-medium text-gray-700 mb-2">🤒 Symptoms:</p>'
-            html += '<ul class="grid grid-cols-2 gap-2">'
-            actualData.doctorNotes.symptoms.forEach(symptom => {
-              html += `<li class="flex items-center text-gray-900"><span class="mr-2">•</span>${symptom}</li>`
-            })
-            html += '</ul></div>'
-          }
-
-          // Diagnosis
-          if (actualData.doctorNotes.diagnosis) {
-            html += '<div class="bg-purple-50 border border-purple-200 p-3 rounded-lg">'
-            html += '<p class="text-sm font-medium text-purple-900 mb-1">🔍 Diagnosis:</p>'
-            html += `<p class="text-purple-900 font-semibold text-lg">${actualData.doctorNotes.diagnosis}</p>`
-            html += '</div>'
-          }
-
-          // Therapy
-          if (actualData.doctorNotes.therapy && actualData.doctorNotes.therapy.length > 0) {
-            html += '<div>'
-            html += '<p class="text-sm font-medium text-gray-700 mb-2">💊 Prescribed Therapy:</p>'
-            html += '<ul class="space-y-1">'
-            actualData.doctorNotes.therapy.forEach(treatment => {
-              html += `<li class="flex items-start text-gray-900"><span class="mr-2 mt-1">•</span><span>${treatment}</span></li>`
-            })
-            html += '</ul></div>'
-          }
-
-          // Requested Exams
-          if (actualData.doctorNotes.requestedExams && actualData.doctorNotes.requestedExams.length > 0) {
-            html += '<div>'
-            html += '<p class="text-sm font-medium text-gray-700 mb-2">🔬 Requested Exams:</p>'
-            html += '<ul class="space-y-1">'
-            actualData.doctorNotes.requestedExams.forEach(exam => {
-              html += `<li class="flex items-start text-gray-900"><span class="mr-2 mt-1">•</span><span>${exam}</span></li>`
-            })
-            html += '</ul></div>'
-          }
-
-          // Follow-up
-          if (actualData.doctorNotes.followUp) {
-            html += '<div class="bg-yellow-50 border border-yellow-200 p-3 rounded-lg">'
-            html += '<p class="text-sm font-medium text-yellow-900 mb-1">📆 Follow-up:</p>'
-            html += `<p class="text-yellow-900">${actualData.doctorNotes.followUp}</p>`
-            html += '</div>'
-          }
-
-          // Clinical Notes
-          if (actualData.doctorNotes.clinicalNotes) {
-            html += '<div>'
-            html += '<p class="text-sm font-medium text-gray-700 mb-1">📝 Clinical Notes:</p>'
-            html += `<p class="text-gray-900 text-sm italic">${actualData.doctorNotes.clinicalNotes}</p>`
-            html += '</div>'
-          }
-
-          html += '</div></div>'
-        }
-
-        // Patient Instructions Section
-        if (actualData.patientNotes) {
-          html += '<div class="bg-green-50 border-2 border-green-300 rounded-lg p-4">'
-          html += '<h4 class="text-lg font-semibold text-green-900 mb-3">👤 Patient Instructions</h4>'
-          html += '<div class="space-y-4">'
-
-          // Condition Explanation
-          if (actualData.patientNotes.conditionExplanation) {
-            html += '<div>'
-            html += '<p class="text-sm font-medium text-green-800 mb-1">What\'s happening:</p>'
-            html += `<p class="text-green-900">${actualData.patientNotes.conditionExplanation}</p>`
-            html += '</div>'
-          }
-
-          // Therapy Instructions
-          if (actualData.patientNotes.therapyInstructions && actualData.patientNotes.therapyInstructions.length > 0) {
-            html += '<div>'
-            html += '<p class="text-sm font-medium text-green-800 mb-2">💊 What to do:</p>'
-            html += '<ul class="space-y-2">'
-            actualData.patientNotes.therapyInstructions.forEach((instruction, index) => {
-              html += `<li class="flex items-start text-green-900"><span class="font-semibold mr-2">${index + 1}.</span><span>${instruction}</span></li>`
-            })
-            html += '</ul></div>'
-          }
-
-          // Recommendations
-          if (actualData.patientNotes.recommendations && actualData.patientNotes.recommendations.length > 0) {
-            html += '<div>'
-            html += '<p class="text-sm font-medium text-green-800 mb-2">✅ Recommendations:</p>'
-            html += '<ul class="space-y-1">'
-            actualData.patientNotes.recommendations.forEach(rec => {
-              html += `<li class="flex items-start text-green-900"><span class="mr-2">•</span><span>${rec}</span></li>`
-            })
-            html += '</ul></div>'
-          }
-
-          // Next Visit
-          if (actualData.patientNotes.nextVisit) {
-            html += '<div class="bg-green-100 border border-green-300 p-3 rounded">'
-            html += '<p class="text-sm font-medium text-green-900 mb-1">📅 Next Visit:</p>'
-            html += `<p class="text-green-900 font-semibold">${actualData.patientNotes.nextVisit}</p>`
-            html += '</div>'
-          }
-
-          // Warnings
-          if (actualData.patientNotes.warnings && actualData.patientNotes.warnings.length > 0) {
-            html += '<div class="bg-red-50 border border-red-300 p-3 rounded">'
-            html += '<p class="text-sm font-medium text-red-900 mb-2">⚠️ Important Warnings:</p>'
-            html += '<ul class="space-y-1">'
-            actualData.patientNotes.warnings.forEach(warning => {
-              html += `<li class="flex items-start text-red-900"><span class="mr-2">⚠️</span><span class="font-medium">${warning}</span></li>`
-            })
-            html += '</ul></div>'
-          }
-
-          html += '</div></div>'
-        }
-
-        html += '</div>'
-
-        return html
-      }
-
-      // Tab Switching
-      function switchTab(activeTab) {
-        // Reset all tabs
-        recordTab.classList.remove('text-blue-600', 'border-blue-600')
-        recordTab.classList.add('text-gray-600', 'border-transparent')
-        uploadTab.classList.remove('text-blue-600', 'border-blue-600')
-        uploadTab.classList.add('text-gray-600', 'border-transparent')
-        existingTab.classList.remove('text-blue-600', 'border-blue-600')
-        existingTab.classList.add('text-gray-600', 'border-transparent')
-
-        // Hide all content
-        recordContent.classList.add('hidden')
-        uploadContent.classList.add('hidden')
-        existingContent.classList.add('hidden')
-
-        // Activate selected tab
-        activeTab.classList.add('text-blue-600', 'border-blue-600')
-        activeTab.classList.remove('text-gray-600', 'border-transparent')
-      }
-
-      recordTab.addEventListener('click', () => {
-        switchTab(recordTab)
-        recordContent.classList.remove('hidden')
-      })
-
-      uploadTab.addEventListener('click', () => {
-        switchTab(uploadTab)
-        uploadContent.classList.remove('hidden')
-      })
-
-      existingTab.addEventListener('click', () => {
-        switchTab(existingTab)
-        existingContent.classList.remove('hidden')
-        loadExistingTranscriptions()
-      })
-
-      // File Upload Handlers
-      let selectedFile = null
-
-      // Click to upload
-      dropZone.addEventListener('click', () => {
-        fileInput.click()
-      })
-
-      // File input change
-      fileInput.addEventListener('change', (e) => {
-        const file = e.target.files[0]
-        if (file) {
-          handleFileSelect(file)
+          passwordInput.classList.add('hidden')
+          sharePassword.value = ''
         }
       })
-
-      // Drag and drop
-      dropZone.addEventListener('dragover', (e) => {
-        e.preventDefault()
-        dropZone.classList.add('border-blue-500', 'bg-blue-50')
-      })
-
-      dropZone.addEventListener('dragleave', () => {
-        dropZone.classList.remove('border-blue-500', 'bg-blue-50')
-      })
-
-      dropZone.addEventListener('drop', (e) => {
-        e.preventDefault()
-        dropZone.classList.remove('border-blue-500', 'bg-blue-50')
-        const file = e.dataTransfer.files[0]
-        if (file) {
-          handleFileSelect(file)
-        }
-      })
-
-      // Handle file selection
-      function handleFileSelect(file) {
-        // Validate file type
-        const validTypes = ['audio/mpeg', 'audio/wav', 'audio/mp3', 'audio/m4a', 'audio/webm', 'audio/ogg', 'audio/flac']
-        const validExtensions = ['.mp3', '.wav', '.m4a', '.webm', '.ogg', '.flac']
-        const isValidType = validTypes.some(type => file.type.includes(type)) ||
-                           validExtensions.some(ext => file.name.toLowerCase().endsWith(ext))
-
-        if (!isValidType) {
-          showError('Invalid file type. Please upload an audio file (MP3, WAV, M4A, WebM, OGG, FLAC)')
-          return
-        }
-
-        // Validate file size (max 100MB)
-        const maxSize = 100 * 1024 * 1024
-        if (file.size > maxSize) {
-          showError('File too large. Maximum size is 100MB')
-          return
-        }
-
-        selectedFile = file
-
-        // Show file info
-        fileName.textContent = file.name
-        fileSize.textContent = formatFileSize(file.size)
-
-        // Show audio player
-        const audioUrl = URL.createObjectURL(file)
-        uploadedAudioPlayer.src = audioUrl
-
-        // Update UI
-        dropZone.classList.add('hidden')
-        fileInfo.classList.remove('hidden')
-      }
-
-      // Remove file
-      removeFileBtn.addEventListener('click', () => {
-        selectedFile = null
-        fileInput.value = ''
-        uploadedAudioPlayer.src = ''
-        dropZone.classList.remove('hidden')
-        fileInfo.classList.add('hidden')
-      })
-
-      // Upload and transcribe
-      uploadBtn.addEventListener('click', async () => {
-        if (!selectedFile) {
-          showError('Please select a file first')
-          return
-        }
-
-        try {
-          hideError()
-          uploadBtn.disabled = true
-          uploadBtn.innerHTML = `
-            <div class="spinner"></div>
-            <span>Uploading...</span>
-          `
-
-          const formData = new FormData()
-          formData.append('audioFile', selectedFile, selectedFile.name)
-
-          const response = await fetch(`${API_BASE_URL}/transcribe`, {
-            method: 'POST',
-            body: formData,
-          })
-
-          if (!response.ok) {
-            throw new Error('Failed to start transcription')
-          }
-
-          const data = await response.json()
-          currentJobId = data.jobId
-
-          // Show transcription section
-          transcriptionSection.classList.remove('hidden')
-          spinnerContainer.classList.remove('hidden') // Show spinner when starting
-          jobIdEl.textContent = currentJobId
-          statusText.textContent = 'Processing'
-          statusMessage.textContent = data.message
-          progressBar.style.width = '30%'
-
-          // Start polling
-          startStatusPolling()
-
-          // Reset upload button
-          uploadBtn.disabled = false
-          uploadBtn.innerHTML = `
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-            </svg>
-            <span>Start Transcription</span>
-          `
-        } catch (error) {
-          uploadBtn.disabled = false
-          uploadBtn.innerHTML = `
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-            </svg>
-            <span>Start Transcription</span>
-          `
-          showError('Failed to upload file: ' + error.message)
-        }
-      })
-
-      // Format file size
-      function formatFileSize(bytes) {
-        if (bytes === 0) return '0 Bytes'
-        const k = 1024
-        const sizes = ['Bytes', 'KB', 'MB', 'GB']
-        const i = Math.floor(Math.log(bytes) / Math.log(k))
-        return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i]
-      }
 
       // Start Recording
       recordBtn.addEventListener('click', async () => {
         try {
+          hideError()
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
           mediaRecorder = new MediaRecorder(stream)
           audioChunks = []
@@ -1049,6 +363,9 @@
             audioPlayer.src = audioUrl
             audioPreview.classList.remove('hidden')
 
+            // Stream has been stopped, stop all tracks
+            stream.getTracks().forEach(track => track.stop())
+
             // Automatically start transcription
             await startTranscription()
           }
@@ -1059,12 +376,12 @@
           // Update UI
           recordBtn.classList.add('hidden')
           stopBtn.classList.remove('hidden')
-          recordingStatus.classList.remove('hidden')
+          recordingTimeEl.classList.remove('hidden')
 
           // Start timer
           recordingInterval = setInterval(updateRecordingTime, 1000)
         } catch (error) {
-          showError('Failed to start recording: ' + error.message)
+          showError('Impossibile avviare la registrazione: ' + error.message)
         }
       })
 
@@ -1072,12 +389,11 @@
       stopBtn.addEventListener('click', () => {
         if (mediaRecorder && mediaRecorder.state !== 'inactive') {
           mediaRecorder.stop()
-          mediaRecorder.stream.getTracks().forEach(track => track.stop())
 
           // Update UI
           recordBtn.classList.remove('hidden')
           stopBtn.classList.add('hidden')
-          recordingStatus.classList.add('hidden')
+          recordingTimeEl.classList.add('hidden')
           clearInterval(recordingInterval)
         }
       })
@@ -1087,15 +403,18 @@
         const elapsed = Math.floor((Date.now() - recordingStartTime) / 1000)
         const minutes = Math.floor(elapsed / 60)
         const seconds = elapsed % 60
-        recordingTime.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
+        timerEl.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
       }
+
 
       // Start Transcription
       async function startTranscription() {
         try {
           hideError()
-          transcriptionSection.classList.remove('hidden')
-          spinnerContainer.classList.remove('hidden') // Show spinner when starting
+
+          // Hide recording section, show processing
+          recordingSection.classList.add('hidden')
+          processingSection.classList.remove('hidden')
           progressBar.style.width = '10%'
 
           const formData = new FormData()
@@ -1107,21 +426,20 @@
           })
 
           if (!response.ok) {
-            throw new Error('Failed to start transcription')
+            throw new Error('Impossibile avviare la trascrizione')
           }
 
           const data = await response.json()
           currentJobId = data.jobId
-
-          jobIdEl.textContent = currentJobId
-          statusText.textContent = 'Processing'
-          statusMessage.textContent = data.message
           progressBar.style.width = '30%'
 
           // Start polling for status
           startStatusPolling()
         } catch (error) {
-          showError('Failed to start transcription: ' + error.message)
+          showError('Impossibile avviare la trascrizione: ' + error.message)
+          // Reset UI
+          recordingSection.classList.remove('hidden')
+          processingSection.classList.add('hidden')
         }
       }
 
@@ -1138,12 +456,10 @@
             )
 
             if (!response.ok) {
-              throw new Error('Failed to get status')
+              throw new Error('Impossibile ottenere lo stato')
             }
 
             const data = await response.json()
-            statusText.textContent = data.status
-            statusMessage.textContent = data.message
 
             // Update progress
             if (data.progress !== undefined) {
@@ -1154,299 +470,144 @@
             if (data.status === 'completed') {
               clearInterval(statusPollInterval)
               progressBar.style.width = '100%'
-              spinnerContainer.classList.add('hidden') // Hide spinner when completed
-              await loadRawTranscription()
-              annotationSection.classList.remove('hidden')
+              await loadTranscription()
             }
 
             // Handle failure
             if (data.status === 'failed') {
               clearInterval(statusPollInterval)
-              spinnerContainer.classList.add('hidden') // Hide spinner when failed
-              showError(`Transcription failed: ${data.error || 'Unknown error'}`)
+              showError(`Trascrizione fallita: ${data.error || 'Errore sconosciuto'}`)
+              // Reset UI
+              processingSection.classList.add('hidden')
+              recordingSection.classList.remove('hidden')
             }
           } catch (error) {
-            console.error('Status poll error:', error)
+            console.error('Errore polling stato:', error)
           }
         }, POLL_INTERVAL)
       }
 
-      // Load Raw Transcription
-      async function loadRawTranscription() {
+      // Load Transcription
+      async function loadTranscription() {
         try {
           const response = await fetch(
             `${API_BASE_URL}/transcribe/${currentJobId}/raw`
           )
 
           if (!response.ok) {
-            throw new Error('Failed to load raw transcription')
+            throw new Error('Impossibile caricare la trascrizione')
           }
 
-          const text = await response.text()
-          rawContent.innerHTML = `<pre class="whitespace-pre-wrap text-gray-800">${text}</pre>`
-          rawSection.classList.remove('hidden')
+          transcriptionText = await response.text()
+          transcriptionTextEl.textContent = transcriptionText
+
+          // Hide processing, show result
+          processingSection.classList.add('hidden')
+          resultSection.classList.remove('hidden')
         } catch (error) {
-          showError('Failed to load raw transcription: ' + error.message)
+          showError('Impossibile caricare la trascrizione: ' + error.message)
+          // Reset UI
+          processingSection.classList.add('hidden')
+          recordingSection.classList.remove('hidden')
         }
       }
 
-      // Download Raw Transcription
-      downloadRawBtn.addEventListener('click', async () => {
-        try {
-          const response = await fetch(
-            `${API_BASE_URL}/transcribe/${currentJobId}/raw`
-          )
-          const text = await response.text()
-          const blob = new Blob([text], { type: 'text/plain' })
-          const url = URL.createObjectURL(blob)
-          const a = document.createElement('a')
-          a.href = url
-          a.download = `transcription-raw-${currentJobId}.txt`
-          a.click()
-          URL.revokeObjectURL(url)
-        } catch (error) {
-          showError('Failed to download raw transcription: ' + error.message)
-        }
-      })
-
-      // Start Annotation
-      annotateBtn.addEventListener('click', async () => {
+      // Share Button - Generate Share Link
+      shareBtn.addEventListener('click', async () => {
         try {
           hideError()
-          annotateBtn.disabled = true
-          annotationProcessing.classList.remove('hidden')
-          annotationResult.classList.add('hidden')
+          shareBtn.disabled = true
+          shareBtn.innerHTML = `
+            <div class="spinner"></div>
+            <span>Generazione link...</span>
+          `
 
-          const response = await fetch(
-            `${API_BASE_URL}/transcribe/${currentJobId}/annotate`
-          )
+          // Prepare share data
+          const shareData = {
+            jobId: currentJobId,
+            transcription: transcriptionText
+          }
+
+          // Add password if enabled
+          if (passwordToggle.checked && sharePassword.value) {
+            shareData.password = sharePassword.value
+          }
+
+          const response = await fetch(`${API_BASE_URL}/transcribe/${currentJobId}/share`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(shareData)
+          })
 
           if (!response.ok) {
-            throw new Error('Failed to annotate transcription')
+            throw new Error('Impossibile generare il link di condivisione')
           }
 
           const data = await response.json()
-          console.log('[Annotate] Received data from /annotate:', data)
-          annotationData = data.result
+          const shareUrl = `${window.location.origin}/share/${data.shareId}`
 
-          // Populate all three views
-          console.log('[Annotate] Populating all views with:', data.result)
-          summaryViewContent.innerHTML = renderSummaryView(data.result)
-          simpleViewContent.innerHTML = renderSimpleView(data.result)
-          jsonViewContent.textContent = JSON.stringify(data.result, null, 2)
+          shareLink.value = shareUrl
+          shareResult.classList.remove('hidden')
 
-          // Show result and ensure summary view is active by default
-          annotationProcessing.classList.add('hidden')
-          annotationResult.classList.remove('hidden')
-          switchAnnotationView('summary')
-          annotateBtn.disabled = false
+          shareBtn.disabled = false
+          shareBtn.innerHTML = `
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            <span>Genera Link di Condivisione</span>
+          `
         } catch (error) {
-          annotateBtn.disabled = false
-          annotationProcessing.classList.add('hidden')
-          showError('Failed to annotate transcription: ' + error.message)
+          shareBtn.disabled = false
+          shareBtn.innerHTML = `
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                </svg>
+            <span>Genera Link di Condivisione</span>
+          `
+          showError('Impossibile generare il link: ' + error.message)
         }
       })
 
-      // Download Annotation
-      downloadAnnotationBtn.addEventListener('click', () => {
+      // Copy Link to Clipboard
+      copyBtn.addEventListener('click', async () => {
         try {
-          const blob = new Blob([JSON.stringify(annotationData, null, 2)], {
-            type: 'application/json',
-          })
-          const url = URL.createObjectURL(blob)
-          const a = document.createElement('a')
-          a.href = url
-          a.download = `annotation-${currentJobId}.json`
-          a.click()
-          URL.revokeObjectURL(url)
+          await navigator.clipboard.writeText(shareLink.value)
+
+          // Update button to show success
+          copyBtnText.textContent = 'Copiato!'
+          copyBtn.classList.add('bg-green-700')
+
+          setTimeout(() => {
+            copyBtnText.textContent = 'Copia'
+            copyBtn.classList.remove('bg-green-700')
+          }, 2000)
         } catch (error) {
-          showError('Failed to download annotation: ' + error.message)
+          showError('Impossibile copiare il link: ' + error.message)
         }
       })
 
-      // Load Existing Transcriptions
-      async function loadExistingTranscriptions() {
-        try {
-          // Show loading state
-          loadingTranscriptions.classList.remove('hidden')
-          emptyTranscriptions.classList.add('hidden')
-          transcriptionsList.classList.add('hidden')
+      // New Recording Button
+      newRecordingBtn.addEventListener('click', () => {
+        // Reset everything
+        currentJobId = null
+        recordedBlob = null
+        transcriptionText = ''
+        audioPlayer.src = ''
+        shareLink.value = ''
+        sharePassword.value = ''
+        passwordToggle.checked = false
+        passwordInput.classList.add('hidden')
 
-          const response = await fetch(`${API_BASE_URL}/transcribe/list`)
+        // Hide result, show recording
+        resultSection.classList.add('hidden')
+        shareResult.classList.add('hidden')
+        recordingSection.classList.remove('hidden')
+        audioPreview.classList.add('hidden')
 
-          if (!response.ok) {
-            throw new Error('Failed to load transcriptions')
-          }
-
-          const data = await response.json()
-
-          // Hide loading
-          loadingTranscriptions.classList.add('hidden')
-
-          if (!data.transcriptions || data.transcriptions.length === 0) {
-            emptyTranscriptions.classList.remove('hidden')
-            return
-          }
-
-          // Display transcriptions (already sorted by creation date, newest first)
-          transcriptionsList.innerHTML = ''
-          transcriptionsList.classList.remove('hidden')
-
-          data.transcriptions.forEach(transcription => {
-            const card = createTranscriptionCard(transcription)
-            transcriptionsList.appendChild(card)
-          })
-        } catch (error) {
-          loadingTranscriptions.classList.add('hidden')
-          showError('Failed to load transcriptions: ' + error.message)
-        }
-      }
-
-      // Create Transcription Card
-      function createTranscriptionCard(transcription) {
-        const card = document.createElement('div')
-        card.className = 'bg-white border border-gray-200 rounded-lg p-4 hover:border-blue-500 transition-colors'
-
-        const createdDate = new Date(transcription.createdAt).toLocaleString()
-        const hasAnnotation = transcription.hasResult ? '✅ Annotated' : '⚠️ Not Annotated'
-        const hasAnnotationClass = transcription.hasResult ? 'text-green-600' : 'text-yellow-600'
-
-        // Format file size
-        const formatSize = (bytes) => {
-          if (bytes < 1024) return bytes + ' B'
-          if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB'
-          return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
-        }
-
-        card.innerHTML = `
-          <div class="flex justify-between items-start">
-            <div class="flex-1">
-              <div class="flex items-center space-x-2 mb-2">
-                <span class="font-mono text-sm text-gray-600">${transcription.jobId.substring(0, 8)}...</span>
-                <span class="${hasAnnotationClass} text-xs font-semibold">${hasAnnotation}</span>
-              </div>
-              <p class="text-sm text-gray-500">Created: ${createdDate}</p>
-              <p class="text-sm text-gray-500">Size: ${formatSize(transcription.size)}</p>
-            </div>
-            <div class="flex items-center space-x-2">
-              <button
-                class="download-raw-btn bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-3 rounded-lg transition-colors text-sm flex items-center space-x-1"
-                data-job-id="${transcription.jobId}"
-                title="Download raw transcription"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-                <span>Raw</span>
-              </button>
-              <button
-                class="process-btn bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors text-sm flex items-center space-x-1"
-                data-job-id="${transcription.jobId}"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                </svg>
-                <span>${transcription.hasResult ? 'View' : 'Process'}</span>
-              </button>
-            </div>
-          </div>
-        `
-
-        // Add click handler to download raw button
-        const downloadRawBtn = card.querySelector('.download-raw-btn')
-        downloadRawBtn.addEventListener('click', async (e) => {
-          e.stopPropagation()
-          await handleDownloadRaw(transcription.jobId)
-        })
-
-        // Add click handler to process button
-        const processBtn = card.querySelector('.process-btn')
-        processBtn.addEventListener('click', (e) => {
-          e.stopPropagation()
-          handleProcessExisting(transcription.jobId)
-        })
-
-        return card
-      }
-
-      // Handle Download Raw Transcription
-      async function handleDownloadRaw(jobId) {
-        try {
-          const response = await fetch(`${API_BASE_URL}/transcribe/${jobId}/raw`)
-
-          if (!response.ok) {
-            throw new Error('Failed to download raw transcription')
-          }
-
-          const text = await response.text()
-          const blob = new Blob([text], { type: 'text/plain' })
-          const url = URL.createObjectURL(blob)
-          const a = document.createElement('a')
-          a.href = url
-          a.download = `transcription-raw-${jobId}.txt`
-          a.click()
-          URL.revokeObjectURL(url)
-        } catch (error) {
-          showError('Failed to download raw transcription: ' + error.message)
-        }
-      }
-
-      // Handle Processing Existing Transcription
-      async function handleProcessExisting(jobId) {
-        try {
-          hideError()
-          currentJobId = jobId
-
-          // Show annotation section
-          annotationSection.classList.remove('hidden')
-          annotateBtn.disabled = true
-          annotationProcessing.classList.remove('hidden')
-          annotationResult.classList.add('hidden')
-
-          // Also show the status section with job info
-          transcriptionSection.classList.remove('hidden')
-          spinnerContainer.classList.add('hidden')
-          jobIdEl.textContent = jobId
-          statusText.textContent = 'Completed'
-          statusMessage.textContent = 'Transcription completed. Processing annotation...'
-          progressBar.style.width = '100%'
-
-          // Load and show raw transcription
-          await loadRawTranscription()
-
-          // Call annotation endpoint
-          const response = await fetch(
-            `${API_BASE_URL}/transcribe/${jobId}/annotate`
-          )
-
-          if (!response.ok) {
-            throw new Error('Failed to annotate transcription')
-          }
-
-          const data = await response.json()
-          console.log('[ProcessExisting] Received data from /annotate:', data)
-          annotationData = data.result
-
-          // Populate all three views
-          console.log('[ProcessExisting] Populating all views with:', data.result)
-          summaryViewContent.innerHTML = renderSummaryView(data.result)
-          simpleViewContent.innerHTML = renderSimpleView(data.result)
-          jsonViewContent.textContent = JSON.stringify(data.result, null, 2)
-
-          // Show result and ensure summary view is active by default
-          annotationProcessing.classList.add('hidden')
-          annotationResult.classList.remove('hidden')
-          switchAnnotationView('summary')
-          annotateBtn.disabled = false
-
-          // Scroll to annotation result
-          annotationSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
-        } catch (error) {
-          annotateBtn.disabled = false
-          annotationProcessing.classList.add('hidden')
-          showError('Failed to process transcription: ' + error.message)
-        }
-      }
+        hideError()
+      })
 
       // Error Handling
       function showError(message) {
